@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "name": "Claude Code Adapter for Google AI Studio",
+  "version": "1.0",
+  "description": "Bridges Claude Code to Google AI Studio via a local server.",
+  "permissions": [
+    "tabs",
+    "https://aistudio.google.com/*",
+    "http://localhost:8092/*"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://aistudio.google.com/prompts/new_chat*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "claude-code-adapter@yourdomain.com"
+    }
+  }
+}
